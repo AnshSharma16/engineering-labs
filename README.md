@@ -163,3 +163,5 @@ Permissions: contents: read
 - CI failure investigation
 
 - Enabled pip dependency caching in GitHub Actions.
+
+- Added Python 3.11, 3.12 and 3.13 CI matrix testing.
