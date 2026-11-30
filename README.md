@@ -161,3 +161,5 @@ Permissions: contents: read
 - Workflow permissions
 - Automated Python testing
 - CI failure investigation
+
+- Enabled pip dependency caching in GitHub Actions.
