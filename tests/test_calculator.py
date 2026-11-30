@@ -22,3 +22,9 @@ def test_divide_decimal():
 def test_divide_by_zero():
     with pytest.raises(ValueError, match="Cannot divide by zero"):
         divide(10, 0)
+
+
+def test_add_floats():
+    assert add(1.5, 2.5) == 4.0
+
+
