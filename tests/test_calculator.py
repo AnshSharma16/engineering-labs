@@ -26,5 +26,3 @@ def test_divide_by_zero():
 
 def test_add_floats():
     assert add(1.5, 2.5) == 4.0
-
-
