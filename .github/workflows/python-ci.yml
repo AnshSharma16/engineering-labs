@@ -44,6 +44,9 @@ jobs:
       - name: Check Ruff formatting
         run: python -m ruff format --check .
 
+      - name: Security audit
+        run: python -m pip_audit
+
       - name: Run pytest
         run: python -m pytest -v --junitxml=test-results.xml
 
