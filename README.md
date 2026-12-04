@@ -1,24 +1,134 @@
-
 # Engineering Labs 🛠️
 
-A hands-on engineering learning repository focused on developing practical skills required to build, test, deploy, secure, and operate modern software systems.
+A hands-on engineering repository documenting my journey through Python development, backend engineering, distributed systems, CI/CD, and software reliability.
 
-The goal is to understand real-world engineering practices through small, practical, independently testable labs rather than simply completing tutorials.
+The objective is to learn engineering concepts through practical implementations, experiments, automated tests, and debugging rather than passive tutorials.
 
-## 🎯 Learning Tracks
+**Repository:** [github.com/AnshSharma16/engineering-labs](https://github.com/AnshSharma16/engineering-labs)
 
-| Track | Technologies | Learning Focus |
+---
+
+## Repository Overview
+
+| Area | Current Work | Technologies |
 |---|---|---|
-| Backend Engineering | Python, FastAPI, PostgreSQL | APIs, testing, performance |
-| CI/CD | GitHub Actions | Automated testing and delivery |
-| Distributed Systems | Redis, AsyncIO, Queues | Caching, concurrency, retries |
-| Cloud & Infrastructure | AWS, Terraform | Cloud deployment and infrastructure as code |
-| Observability | OpenTelemetry, Prometheus, Grafana | Logs, metrics, distributed tracing |
-| Security | Trivy, IAM | Vulnerability scanning and access control |
-| AI Engineering | LLM APIs, Embeddings, RAG, pgvector | AI-powered applications |
-| Data Engineering | PySpark, Airflow, Parquet | Data pipelines and orchestration |
+| Python Fundamentals | Calculator implementation and unit tests | Python, Pytest |
+| CI/CD | Automated Python CI pipeline | GitHub Actions |
+| Distributed Systems | Redis fundamentals and caching | Redis, Python, redis-py |
+| Backend Integration | Redis with FastAPI | FastAPI, AsyncIO |
+| Code Quality | Linting, formatting and dependency auditing | Ruff, pip-audit |
 
-## 📁 Repository Structure
+---
+
+## 1. Python CI/CD Lab
+
+**Objective:** Build an automated Continuous Integration workflow for a Python project.
+
+### Implementation
+
+- Created a calculator module supporting addition and division.
+- Added validation for division by zero.
+- Wrote automated tests using pytest.
+- Configured GitHub Actions to run tests automatically on pushes and pull requests targeting `main`.
+
+### GitHub Actions Workflow
+
+Workflow file: `.github/workflows/python-ci.yml`
+
+The workflow includes:
+
+- Python version matrix: 3.11, 3.12 and 3.13.
+- Dependency installation and pip caching.
+- Ruff linting.
+- Ruff formatting checks.
+- Pytest execution with JUnit XML reporting.
+- Dependency vulnerability auditing using `pip-audit`.
+- Test report upload as a GitHub Actions artifact with seven-day retention.
+
+### Run Locally
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+python -m pip install -r requirements.txt
+
+python -m ruff check .
+python -m ruff format --check .
+python -m pytest tests -v
+python -m pip_audit
+```
+
+---
+
+## 2. Redis — Distributed Systems Lab
+
+**Location:** `labs/distributed-systems/redis/`
+
+**Learning environment:**
+- Redis Server 7.0.15
+- Python
+- redis-py 6.4.0
+- Ubuntu 24.04 WSL2
+- FastAPI
+
+### Topics Covered
+
+| Topic | Status |
+|---|---|
+| Redis installation and CLI | Completed |
+| SET, GET, DEL and EXISTS | Completed |
+| Strings and hashes | Completed |
+| TTL and expiration | Completed |
+| Python integration | Completed |
+| Async Redis operations | Completed |
+| JSON serialization | Completed |
+| Cache-aside pattern | Completed |
+| Cache invalidation | Completed |
+| Connection pooling | Code written; execution verification pending |
+
+### Practical Implementations
+
+- Redis string operations and key expiration.
+- Asynchronous Redis client integration using `redis.asyncio`.
+- JSON serialization and deserialization.
+- Cache-aside implementation with simulated database access.
+- Cache invalidation after data updates.
+- Redis connection management and connection-pool configuration.
+- FastAPI application lifespan integration.
+- Dependency injection for Redis clients.
+- Redis failure handling with database fallback.
+
+### FastAPI Integration
+
+The Redis lab includes a small FastAPI application demonstrating:
+
+- Application startup and shutdown management.
+- Redis connection initialization.
+- Dependency injection.
+- User retrieval through a cache-aside service.
+- Redis health checking.
+- Fallback behavior when Redis is unavailable.
+
+The demonstration uses an in-memory simulated database rather than a real PostgreSQL connection.
+
+### Testing
+
+Pytest-based asynchronous tests are included for:
+
+- Cache miss followed by cache hit.
+- Missing user handling.
+- Redis connection failure and database fallback.
+
+Live Redis tests require a running Redis server.
+
+Detailed documentation and implementation:
+
+[Open Redis Lab](labs/distributed-systems/redis/README.md)
+
+---
+
+## Repository Structure
 
 ```text
 engineering-labs/
@@ -27,141 +137,279 @@ engineering-labs/
 │   └── workflows/
 │       └── python-ci.yml
 │
+├── labs/
+│   └── distributed-systems/
+│       └── redis/
+│           ├── README.md
+│           ├── requirements.txt
+│           ├── pytest.ini
+│           ├── src/
+│           │   ├── basic_operations.py
+│           │   ├── cache_aside.py
+│           │   ├── cache_invalidation.py
+│           │   ├── json_cache.py
+│           │   ├── pooling_demo.py
+│           │   ├── redis_manager.py
+│           │   └── app/
+│           │       ├── api/
+│           │       ├── core/
+│           │       └── services/
+│           │
+│           └── tests/
+│               └── test_user_service.py
+│
 ├── tests/
 │   └── test_calculator.py
 │
-├── labs/
-│   ├── backend/
-│   ├── ci-cd/
-│   ├── distributed-systems/
-│   ├── cloud-infrastructure/
-│   ├── observability/
-│   ├── security/
-│   ├── ai-engineering/
-│   └── data-engineering/
-│
 ├── calculator.py
 ├── requirements.txt
+├── .gitignore
 └── README.md
 ```
 
-Directories will be added as individual learning labs are started.
+---
 
-## 📚 Learning Methodology
+## Engineering Practices
 
-Every lab should contain:
+The repository emphasizes:
 
-1. Conceptual explanation of the technology.
-2. Hands-on implementation.
-3. Practical exercises.
-4. Automated tests wherever applicable.
-5. Failure scenarios and debugging.
-6. Documentation of technical decisions and observations.
+- Writing small, understandable Python modules.
+- Separating application logic into reusable components.
+- Writing automated tests for implemented behavior.
+- Using Git and GitHub for version control.
+- Automating quality checks with GitHub Actions.
+- Understanding dependency management and security auditing.
+- Learning failure handling and application reliability.
+- Documenting concepts, experiments and implementation decisions.
 
-## ⚙️ Engineering Principles
+---
 
-- Understand the problem before selecting a technology.
-- Prefer implementation over passive learning.
-- Write testable and maintainable code.
-- Learn failure handling, reliability, and security.
-- Use official documentation as the primary reference.
-- Keep secrets and credentials out of source control.
-- Document experiments and engineering decisions.
-- Never claim proficiency without practical evidence.
+## Upcoming Learning Tracks
 
-## 📈 Learning Progress
+These are planned areas, not claims of completed implementations.
 
-### Started
-- [ ] Python testing fundamentals
-- [ ] GitHub Actions CI pipeline
+- Background processing and task queues.
+- Redis-based caching and rate limiting.
+- PostgreSQL performance and database optimization.
+- Cloud fundamentals and infrastructure automation.
+- Observability using OpenTelemetry, Prometheus and Grafana.
+- Application security and vulnerability scanning.
+- AI application development and RAG.
+- Data engineering with PySpark and Airflow.
 
-### Planned
-- [ ] Redis fundamentals and caching
-- [ ] Background processing and queues
-- [ ] API rate limiting
-- [ ] AWS fundamentals
-- [ ] Terraform
-- [ ] OpenTelemetry
-- [ ] Prometheus and Grafana
-- [ ] Security scanning with Trivy
-- [ ] LLM APIs and RAG
-- [ ] PySpark and Airflow
-
-## 🏁 Long-Term Objective
-
-Develop practical engineering competence across:
-
-- Python backend engineering
-- Distributed systems
-- Cloud infrastructure and DevOps
-- CI/CD automation
-- Observability and application security
-- AI application engineering
-- Data engineering
-
-This repository represents an ongoing learning journey. Completed labs demonstrate practical exposure, not automatic production-level expertise.
-
-# GitHub Actions and Python CI Lab
+---
 
 ## Objective
 
-Build a Python Continuous Integration pipeline using GitHub Actions.
+Build practical engineering skills by implementing, testing, debugging and documenting software systems.
 
-## Project
+This repository is a continuous learning project. Each completed lab represents hands-on exposure to a concept, not an automatic claim of production-level expertise.
 
-A simple calculator supporting:
-- Addition
-- Division
-- Division-by-zero validation
+**Learn by building. Validate through testing. Improve through iteration.**# Engineering Labs 🛠️
 
-## Testing
+A hands-on engineering repository documenting my journey through Python development, backend engineering, distributed systems, CI/CD, and software reliability.
 
-Framework: pytest
+The objective is to learn engineering concepts through practical implementations, experiments, automated tests, and debugging rather than passive tutorials.
 
-Run locally:
+**Repository:** [github.com/AnshSharma16/engineering-labs](https://github.com/AnshSharma16/engineering-labs)
 
-```bash
+---
+
+## Repository Overview
+
+| Area | Current Work | Technologies |
+|---|---|---|
+| Python Fundamentals | Calculator implementation and unit tests | Python, Pytest |
+| CI/CD | Automated Python CI pipeline | GitHub Actions |
+| Distributed Systems | Redis fundamentals and caching | Redis, Python, redis-py |
+| Backend Integration | Redis with FastAPI | FastAPI, AsyncIO |
+| Code Quality | Linting, formatting and dependency auditing | Ruff, pip-audit |
+
+---
+
+## 1. Python CI/CD Lab
+
+**Objective:** Build an automated Continuous Integration workflow for a Python project.
+
+### Implementation
+
+- Created a calculator module supporting addition and division.
+- Added validation for division by zero.
+- Wrote automated tests using pytest.
+- Configured GitHub Actions to run tests automatically on pushes and pull requests targeting `main`.
+
+### GitHub Actions Workflow
+
+Workflow file: `.github/workflows/python-ci.yml`
+
+The workflow includes:
+
+- Python version matrix: 3.11, 3.12 and 3.13.
+- Dependency installation and pip caching.
+- Ruff linting.
+- Ruff formatting checks.
+- Pytest execution with JUnit XML reporting.
+- Dependency vulnerability auditing using `pip-audit`.
+- Test report upload as a GitHub Actions artifact with seven-day retention.
+
+### Run Locally
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
 python -m pip install -r requirements.txt
-python -m pytest -v
+
+python -m ruff check .
+python -m ruff format --check .
+python -m pytest tests -v
+python -m pip_audit
 ```
 
-## CI Pipeline
+---
 
-Workflow: `.github/workflows/python-ci.yml`
+## 2. Redis — Distributed Systems Lab
 
-Triggers:
-- Push to main
-- Pull requests targeting main
+**Location:** `labs/distributed-systems/redis/`
 
-Execution:
-1. Checkout repository
-2. Set up Python 3.12
-3. Install dependencies
-4. Execute pytest
+**Learning environment:**
+- Redis Server 7.0.15
+- Python
+- redis-py 6.4.0
+- Ubuntu 24.04 WSL2
+- FastAPI
 
-Runner: GitHub-hosted Ubuntu
+### Topics Covered
 
-Permissions: contents: read
+| Topic | Status |
+|---|---|
+| Redis installation and CLI | Completed |
+| SET, GET, DEL and EXISTS | Completed |
+| Strings and hashes | Completed |
+| TTL and expiration | Completed |
+| Python integration | Completed |
+| Async Redis operations | Completed |
+| JSON serialization | Completed |
+| Cache-aside pattern | Completed |
+| Cache invalidation | Completed |
+| Connection pooling | Code written; execution verification pending |
 
-## Expected Behaviour
+### Practical Implementations
 
-- All tests pass: CI succeeds.
-- Any test fails: CI fails.
-- Corrected tests: CI can pass again.
+- Redis string operations and key expiration.
+- Asynchronous Redis client integration using `redis.asyncio`.
+- JSON serialization and deserialization.
+- Cache-aside implementation with simulated database access.
+- Cache invalidation after data updates.
+- Redis connection management and connection-pool configuration.
+- FastAPI application lifespan integration.
+- Dependency injection for Redis clients.
+- Redis failure handling with database fallback.
 
-## Concepts Learned
+### FastAPI Integration
 
-- Continuous Integration
-- GitHub Actions workflows
-- YAML configuration
-- Workflow triggers
-- GitHub-hosted runners
-- Jobs and steps
-- Actions and shell commands
-- Workflow permissions
-- Automated Python testing
-- CI failure investigation
+The Redis lab includes a small FastAPI application demonstrating:
 
-- Enabled pip dependency caching in GitHub Actions.
+- Application startup and shutdown management.
+- Redis connection initialization.
+- Dependency injection.
+- User retrieval through a cache-aside service.
+- Redis health checking.
+- Fallback behavior when Redis is unavailable.
 
-- Added Python 3.11, 3.12 and 3.13 CI matrix testing.
+The demonstration uses an in-memory simulated database rather than a real PostgreSQL connection.
+
+### Testing
+
+Pytest-based asynchronous tests are included for:
+
+- Cache miss followed by cache hit.
+- Missing user handling.
+- Redis connection failure and database fallback.
+
+Live Redis tests require a running Redis server.
+
+Detailed documentation and implementation:
+
+[Open Redis Lab](labs/distributed-systems/redis/README.md)
+
+---
+
+## Repository Structure
+
+```text
+engineering-labs/
+│
+├── .github/
+│   └── workflows/
+│       └── python-ci.yml
+│
+├── labs/
+│   └── distributed-systems/
+│       └── redis/
+│           ├── README.md
+│           ├── requirements.txt
+│           ├── pytest.ini
+│           ├── src/
+│           │   ├── basic_operations.py
+│           │   ├── cache_aside.py
+│           │   ├── cache_invalidation.py
+│           │   ├── json_cache.py
+│           │   ├── pooling_demo.py
+│           │   ├── redis_manager.py
+│           │   └── app/
+│           │       ├── api/
+│           │       ├── core/
+│           │       └── services/
+│           │
+│           └── tests/
+│               └── test_user_service.py
+│
+├── tests/
+│   └── test_calculator.py
+│
+├── calculator.py
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+---
+
+## Engineering Practices
+
+The repository emphasizes:
+
+- Writing small, understandable Python modules.
+- Separating application logic into reusable components.
+- Writing automated tests for implemented behavior.
+- Using Git and GitHub for version control.
+- Automating quality checks with GitHub Actions.
+- Understanding dependency management and security auditing.
+- Learning failure handling and application reliability.
+- Documenting concepts, experiments and implementation decisions.
+
+---
+
+## Upcoming Learning Tracks
+
+These are planned areas, not claims of completed implementations.
+
+- Background processing and task queues.
+- Redis-based caching and rate limiting.
+- PostgreSQL performance and database optimization.
+- Cloud fundamentals and infrastructure automation.
+- Observability using OpenTelemetry, Prometheus and Grafana.
+- Application security and vulnerability scanning.
+- AI application development and RAG.
+- Data engineering with PySpark and Airflow.
+
+---
+
+## Objective
+
+Build practical engineering skills by implementing, testing, debugging and documenting software systems.
+
+This repository is a continuous learning project. Each completed lab represents hands-on exposure to a concept, not an automatic claim of production-level expertise.
+
+**Learn by building. Validate through testing. Improve through iteration.**
